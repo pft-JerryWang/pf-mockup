@@ -1,0 +1,410 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Perfect Corp · Eyewear Plan — Basic Plan Mockups</title>
+<style>
+:root{
+  --ink:#1f2430; --sub:#6b7280; --line:#e5e7eb; --cardline:#e8e8ee;
+  --pink:#e60050; --navbg:#1e1e1e;
+  --pop-a:#5b6ef5; --pop-b:#a15cc6;
+  --trial-a:#4568dc; --trial-b:#b06ab3;
+  --contact-a:#ff7a59; --contact-b:#ff3d77;
+  --ess:#e9eeff; --prem:#ece9fb; --ent:#fcede6;
+  --entry-bg:#f5f6ff; --scale-bg:#fbf4ff; --zebra:#fafafc;
+  --font:'Roboto','Segoe UI',Helvetica,'Microsoft JhengHei',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);color:var(--ink);background:#fff;padding-bottom:90px}
+.container{width:85%;max-width:1146px;margin:0 auto}
+
+/* ---- nav ---- */
+.nav{background:var(--navbg);height:56px;display:flex;align-items:center;padding:0 28px;gap:18px;color:#ddd;font-size:13px}
+.logo{color:var(--pink);font-weight:800;letter-spacing:2px;font-size:20px}
+.bc{display:flex;background:#333;border-radius:14px;padding:3px;margin-left:6px}
+.bc span{padding:3px 12px;border-radius:11px;font-size:12px;font-weight:600}
+.bc .on{background:#fff;color:var(--pink)} .bc .off{color:#bbb}
+.nav .spacer{flex:1}
+.nav a{color:#ddd;text-decoration:none}
+.btn-demo{border:1.4px solid var(--pink);border-radius:5px;padding:6px 12px;color:#fff;font-size:11px;font-weight:700}
+.btn-trial{background:linear-gradient(90deg,var(--trial-a),var(--trial-b));border-radius:5px;padding:6px 12px;color:#fff;font-size:11px;font-weight:700}
+
+/* ---- static top banner ---- */
+.banner{display:block;width:100%;height:auto}
+
+/* ---- billing row (top-left of plans) ---- */
+.bill-row{display:flex;align-items:flex-end;justify-content:space-between;padding:34px 0 8px}
+.bill{position:relative;display:inline-flex;background:#f1f1f4;border-radius:9px;padding:5px;gap:2px}
+.offer{position:absolute;top:-20px;right:6px;background:var(--pink);color:#fff;font-size:10px;
+  font-weight:700;padding:3px 9px;border-radius:9px;white-space:nowrap}
+.bill button{border:0;background:transparent;font-family:inherit;font-size:14px;color:var(--sub);
+  font-weight:600;padding:8px 22px;border-radius:7px;cursor:pointer}
+.bill button.active{background:#fff;color:var(--pink);border:1.3px solid var(--pink)}
+.currency{border:1px solid var(--line);border-radius:6px;padding:9px 14px;font-size:13px;color:#444}
+
+/* ---- section titles ---- */
+.sec-scrollhead{display:flex;align-items:center;justify-content:space-between;margin:26px 0 4px}
+.arrows{display:flex;gap:10px}
+.arrows button{width:38px;height:38px;border-radius:50%;border:1.4px solid var(--pink);background:#fff;
+  color:var(--pink);font-size:16px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.arrows button:disabled{border-color:#d6d6de;color:#c4c4cc;cursor:default}
+
+/* ---- cards ---- */
+.card{position:relative;background:#fff;border:1px solid var(--cardline);border-radius:14px;
+  padding:26px 22px 22px;box-shadow:0 3px 10px rgba(26,26,46,.07);display:flex;flex-direction:column}
+.card.ess{background:linear-gradient(180deg,var(--ess),#fff 55%)}
+.card.prem{background:linear-gradient(180deg,var(--prem),#fff 55%);border:2px solid #9d6ad0;
+  box-shadow:0 6px 18px rgba(90,60,160,.16)}
+.card.ent{background:linear-gradient(180deg,var(--ent),#fff 55%)}
+.badge{position:absolute;top:0;left:0;padding:6px 16px;font-size:11px;font-weight:700;color:#fff;
+  border-radius:13px 0 12px 0}
+.badge.pop{background:linear-gradient(90deg,var(--pop-a),var(--pop-b))}
+.badge.new{background:var(--pink)}
+.card h3{text-align:center;font-size:24px;font-weight:800;margin-top:22px}
+.card .desc{text-align:center;font-size:12.5px;color:var(--sub);margin:8px 4px 0;line-height:1.35;min-height:34px}
+.price{text-align:center;margin:14px 0 2px}
+.price .amt{font-size:34px;font-weight:800}
+.price .per{font-size:15px;color:var(--sub)}
+.price.quote{font-size:20px;font-weight:800;padding:8px 0}
+.cta{display:block;text-align:center;color:#fff;font-weight:700;font-size:15px;border:0;border-radius:8px;
+  padding:13px;margin-top:14px;cursor:pointer;font-family:inherit}
+.cta.trial{background:linear-gradient(90deg,var(--trial-a),var(--trial-b))}
+.cta.contact{background:linear-gradient(90deg,var(--contact-a),var(--contact-b))}
+.subnote{text-align:center;font-size:12.5px;margin:14px 0 2px}
+.subnote a{color:var(--ink)}
+.divider{border:0;border-top:1px solid var(--line);margin:16px 0}
+.plan-inc{font-weight:700;font-size:13px;margin-bottom:12px}
+.feat{display:flex;gap:9px;font-size:13px;color:#374151;margin-bottom:11px;line-height:1.3}
+.feat .ck{color:var(--pink);font-weight:800;flex-shrink:0}
+.compare-link{display:block;text-align:center;color:var(--pink);font-weight:700;font-size:15px;margin:26px 0 8px;text-decoration:none}
+
+/* ---- Layout A: horizontal scroll ---- */
+.scroll-wrap{position:relative}
+.cards-row{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding:14px 2px 8px;
+  scrollbar-width:none}
+.cards-row::-webkit-scrollbar{display:none}
+.cards-row .card{flex:0 0 300px;scroll-snap-align:start}
+.track{height:5px;background:#ececf2;border-radius:3px;width:300px;margin:8px auto 0;position:relative}
+.track i{position:absolute;left:0;top:0;height:5px;width:40%;background:var(--pink);border-radius:3px}
+.scroll-hint{text-align:center;color:var(--sub);font-size:12px;margin-top:8px}
+
+/* ---- Layout B: two-block split ---- */
+.blocks{display:flex;gap:30px;margin-top:16px}
+.panel{flex:1;background:var(--entry-bg);border:1px solid var(--cardline);border-radius:16px;padding:24px 26px 26px}
+.panel.scale{background:var(--scale-bg)}
+.panel .p-kicker{font-size:18px;font-weight:800}
+.panel .p-sub{font-size:12.5px;color:var(--sub);margin:4px 0 16px}
+.panel .cards{display:flex;gap:18px}
+.panel .cards .card{flex:1;background:#fff;border:1px solid var(--cardline)}
+.panel .cards .card.prem{background:#fff}
+
+/* ---- comparison table ---- */
+.cmp-title{text-align:center;font-size:24px;font-weight:800;margin:46px 0 22px}
+.cmp-scrollwrap{overflow-x:auto;scrollbar-width:thin}
+table.cmp{border-collapse:separate;border-spacing:0;width:100%;min-width:900px;table-layout:fixed}
+table.cmp th,table.cmp td{padding:12px 10px;font-size:13px;text-align:center;color:#374151;
+  border-bottom:1px solid var(--line);vertical-align:middle}
+table.cmp .feat-col{text-align:left;font-size:13px;position:sticky;left:0;background:#fff;z-index:2;padding-left:2px}
+table.cmp thead th{border-bottom:0}
+/* light-grey value panel behind the plan columns */
+table.cmp tbody td:not(.feat-col){background:#f7f7fa}
+table.cmp tbody tr:first-child td.grp-val{border-radius:16px 16px 0 0}
+.round-bl{border-bottom-left-radius:16px} .round-br{border-bottom-right-radius:16px}
+/* plan header: name + full-width CTA (matches site) */
+.plan-h{vertical-align:bottom;padding-bottom:16px}
+.hname{font-weight:700;font-size:16px;color:var(--ink);margin-bottom:12px;white-space:nowrap}
+.hname .newtag{background:var(--pink);color:#fff;font-size:9px;font-weight:700;padding:2px 6px;
+  border-radius:8px;vertical-align:middle;margin-right:5px}
+.mini-cta{display:inline-block;width:90%;color:#fff;font-size:12px;font-weight:700;border-radius:7px;
+  padding:11px 0;text-align:center}
+.mini-cta.trial{background:linear-gradient(90deg,var(--trial-a),var(--trial-b))}
+.mini-cta.contact{background:linear-gradient(90deg,var(--contact-a),var(--contact-b))}
+/* group section headers (pink, underlined, collapsible) */
+.grp-row td{background:#fff}
+.grp{color:var(--pink);font-weight:800;font-size:13px;text-align:left;padding-top:22px;cursor:pointer;
+  text-decoration:underline;text-underline-offset:4px}
+.grp .chev{float:right;font-weight:700;padding-right:6px}
+.grp-val{background:#f7f7fa}
+.mini-cta.trial{background:linear-gradient(90deg,var(--trial-a),var(--trial-b))}
+.mini-cta.contact{background:linear-gradient(90deg,var(--contact-a),var(--contact-b))}
+.grp{color:var(--pink);font-weight:800;font-size:12px;text-align:left;padding-top:18px}
+.grp-band{font-weight:800;font-size:13px;color:var(--ink)}
+.grp-band.entry{background:var(--entry-bg)} .grp-band.scale{background:var(--scale-bg)}
+.ck{color:var(--pink);font-weight:800} .dash{color:#c4c4cc}
+.viewfull{display:block;margin:22px auto 0;background:#f1f1f4;border:0;border-radius:20px;padding:12px 40px;
+  font-family:inherit;font-size:13px;font-weight:700;color:var(--ink);cursor:pointer}
+.cmp-note{text-align:center;color:var(--sub);font-size:12px;margin-top:12px}
+
+/* ---- float toggle ---- */
+.float-toggle{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);z-index:50;
+  background:#fff;border:1px solid var(--line);border-radius:30px;padding:6px;display:flex;gap:4px;
+  box-shadow:0 8px 24px rgba(0,0,0,.16)}
+.float-toggle button{border:0;background:transparent;font-family:inherit;font-size:14px;font-weight:700;
+  color:var(--sub);padding:10px 22px;border-radius:24px;cursor:pointer;white-space:nowrap}
+.float-toggle button.active{background:linear-gradient(90deg,var(--trial-a),var(--trial-b));color:#fff}
+.float-tip{position:fixed;bottom:70px;left:50%;transform:translateX(-50%);z-index:50;
+  font-size:11px;color:var(--sub);background:#fff;padding:2px 10px;border-radius:10px}
+
+.mock{padding-bottom:40px}
+[hidden]{display:none!important}
+
+/* ---- responsive ---- */
+@media(max-width:820px){
+  .container{width:92%}
+  .phead h1{font-size:24px}
+  /* Layout A mobile: keep site behaviour — stack the 4 plan cards vertically */
+  .scroll-wrap .arrows{display:none}
+  .cards-row{flex-direction:column;overflow:visible}
+  .cards-row .card{flex:1 1 auto;width:100%}
+  .track,.scroll-hint{display:none}
+  /* Layout B mobile: stack panels & their cards */
+  .blocks{flex-direction:column}
+  .panel .cards{flex-direction:column}
+  .cmp-title{font-size:20px}
+  .float-toggle button{padding:9px 14px;font-size:12.5px}
+}
+</style>
+</head>
+<body>
+
+<!-- static top banner: real site nav + hero + Features/Plan&Pricing toggle -->
+<img class="banner" src="banner.png" alt="Perfect Corp Eyewear — top banner and Features / Plan & Pricing toggle">
+
+<!-- ============ Mockup A: Horizontal scroll ============ -->
+<section id="mockA" class="mock">
+  <div class="container">
+    <div class="bill-row">
+      <div class="bill">
+        <span class="offer">Up to 15% OFF</span>
+        <button data-bill="m">Monthly</button>
+        <button data-bill="y" class="active">Yearly</button>
+      </div>
+      <div class="currency">Taiwan Dollar &#9662;</div>
+    </div>
+
+    <div class="scroll-wrap">
+      <div class="sec-scrollhead">
+        <div></div>
+        <div class="arrows">
+          <button class="a-left" disabled>&#8249;</button>
+          <button class="a-right">&#8250;</button>
+        </div>
+      </div>
+      <div class="cards-row" id="rowA"></div>
+      <div class="track"><i></i></div>
+      <div class="scroll-hint">Drag or use the arrows to browse all 4 plans</div>
+    </div>
+
+    <div class="cmp-title">Complete Plan Features List and Comparison</div>
+    <div class="sec-scrollhead">
+      <div></div>
+      <div class="arrows">
+        <button class="ta-left" disabled>&#8249;</button>
+        <button class="ta-right">&#8250;</button>
+      </div>
+    </div>
+    <div class="cmp-scrollwrap" id="cmpA"></div>
+    <button class="viewfull">VIEW FULL LIST ˅</button>
+    <div class="cmp-note">Feature column stays fixed; plan columns scroll horizontally — matching the cards above.</div>
+  </div>
+</section>
+
+<!-- ============ Mockup B: Two-block split ============ -->
+<section id="mockB" class="mock" hidden>
+  <div class="container">
+    <div class="bill-row">
+      <div class="bill">
+        <span class="offer">Up to 15% OFF</span>
+        <button data-bill="m">Monthly</button>
+        <button data-bill="y" class="active">Yearly</button>
+      </div>
+      <div class="currency">Taiwan Dollar &#9662;</div>
+    </div>
+
+    <div class="blocks">
+      <div class="panel">
+        <div class="p-kicker">Start small</div>
+        <div class="p-sub">New &amp; low-volume eyewear shops</div>
+        <div class="cards" id="blkEntry"></div>
+      </div>
+      <div class="panel scale">
+        <div class="p-kicker">Scale up</div>
+        <div class="p-sub">Growing brands &amp; enterprise</div>
+        <div class="cards" id="blkScale"></div>
+      </div>
+    </div>
+
+    <div class="cmp-title">Complete Plan Features List and Comparison</div>
+    <div class="cmp-scrollwrap" id="cmpB"></div>
+    <button class="viewfull">VIEW FULL LIST ˅</button>
+    <div class="cmp-note">Matrix keeps the two-block framing — “Start small” &amp; “Scale up” group headers above the columns.</div>
+  </div>
+</section>
+
+<div class="float-tip">Reviewer toggle · switch the proposed layout</div>
+<div class="float-toggle">
+  <button data-view="A" class="active">Horizontal scroll</button>
+  <button data-view="B">Two-block split</button>
+</div>
+
+<script>
+const PLANS=[
+ {key:'basic',cls:'',name:'Basic',badge:'New',badgeCls:'new',
+  desc:'The Easiest Self-Service Virtual Eyewear Try-On Widget for Startups & Solo Shops',
+  m:'$59',y:'$49',cta:'30 Days Free Trial',ctaCls:'trial',sub:true,
+  feats:['10 Eyewear SKUs','Eyewear Virtual Try-On','500 Unique Users Per Month','1 Self-defined Product Category','Standard Environment Reflections','1 Account Access','Email Support','Web Browser Support']},
+ {key:'essential',cls:'ess',name:'Essential',badge:null,
+  desc:'The Easiest Self-Service Virtual Eyewear Try-On Widget for Small Beauty E-commerce',
+  m:'$199',y:'$169',cta:'30 Days Free Trial',ctaCls:'trial',sub:true,
+  feats:['200 Eyewear SKUs','Eyewear Virtual Try-On','3,500 Unique Users Per Month','3 Self-defined Product Categories','6 Surrounding Environment Reflections','1 Account Access','Document Center and Email Support','Web Browser Support']},
+ {key:'premium',cls:'prem',name:'Premium',badge:'Most Popular',badgeCls:'pop',
+  desc:'The Easiest Self-Service Virtual Eyewear Try-On Widget for Medium Beauty E-commerce',
+  m:'$369',y:'$309',cta:'30 Days Free Trial',ctaCls:'trial',sub:true,
+  feats:['400 Eyewear SKUs','Eyewear Virtual Try-On','7,000 Unique Users Per Month','10 Self-defined Product Categories','6 Surrounding Environment Reflections','3 Accounts Access','Document Center and Email Support','Web Browser Support']},
+ {key:'enterprise',cls:'ent',name:'Enterprise',badge:null,
+  desc:'Complete Suite of Beauty & Fashion Tech Services',
+  quote:'Contact our team for a quote',cta:'Contact Sales',ctaCls:'contact',sub:false,
+  feats:['Unlimited Eyewear SKUs','Eyewear, Jewelry, Watch, Hair, Nail Try-Ons, AI Skin Analysis and more','Unlimited Unique Users Per Month','Unlimited Self-defined Product Categories','Customizable Surrounding Environment Reflections','Advanced Frame Settings (Curvature & Opacity)','Unlimited Accounts Access','Full support with a dedicated customer success manager']},
+];
+
+const CMP=[
+ ['CORE FEATURES',[
+   ['Number of Eyewear SKUs',['10','200','400','Per demand']],
+   ['Number of Unique Users Per Month',['500','3,500','7,000','Unlimited']],
+   ['Number of Self-defined Product Categories',['1','3','10','Unlimited']],
+   ['Auto Pupil Distance Detection',['✓','✓','✓','✓']],
+   ['Frame Curvature Setting',['—','—','—','✓']],
+   ['Temple Curvature Setting',['—','—','—','✓']],
+   ['Frame Opacity Setting',['—','—','—','✓']],
+   ['Surrounding Environment Reflections',['Standard','6 built-in','6 built-in','Customizable']],
+ ]],
+ ['TRY-ON TOOLS',[
+   ['Number of Launcher Templates',['1','1','3','Customizable']],
+   ['Try On via Recorded Video',['✓','✓','✓','✓']],
+   ['Before / After Toggle Comparison',['✓','✓','✓','✓']],
+ ]],
+];
+
+let billing='y';
+
+function cardHTML(p){
+  const price = p.quote
+     ? `<div class="price quote">${p.quote}</div>`
+     : `<div class="price"><span class="amt" data-m="${p.m}" data-y="${p.y}">${p[billing]}</span><span class="per">/month</span></div>`;
+  const badge = p.badge?`<div class="badge ${p.badgeCls}">${p.badge}</div>`:'';
+  const sub = p.sub?`<div class="subnote">or <a href="#">Subscribe now</a></div>`:'';
+  const feats = p.feats.map(f=>`<div class="feat"><span class="ck">✓</span><span>${f}</span></div>`).join('');
+  return `<div class="card ${p.cls}">${badge}
+    <h3>${p.name}</h3>
+    <div class="desc">${p.desc}</div>
+    ${price}
+    <button class="cta ${p.ctaCls}">${p.cta}</button>
+    ${sub}
+    <hr class="divider">
+    <div class="plan-inc">Plan includes:</div>
+    ${feats}
+  </div>`;
+}
+
+function planHeadCell(p){
+  const newtag = p.badge==='New'?`<span class="newtag">NEW</span>`:'';
+  const cta = p.ctaCls==='contact'?'Contact Sales':'30 Days Free Trial';
+  return `<th class="plan-h"><div class="hname">${newtag}${p.name}</div>
+     <span class="mini-cta ${p.ctaCls}">${cta}</span></th>`;
+}
+
+function cell(v){
+  if(v==='✓') return '<td><span class="ck">✓</span></td>';
+  if(v==='—') return '<td><span class="dash">—</span></td>';
+  return `<td>${v}</td>`;
+}
+
+function tableHTML(grouped){
+  const cols='<colgroup><col style="width:28%"><col style="width:18%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup>';
+  let head='<thead><tr><th class="feat-col"></th>'+PLANS.map(planHeadCell).join('')+'</tr>';
+  if(grouped){
+    head='<thead><tr><th class="feat-col"></th>'+
+      '<th class="grp-band entry" colspan="2">Start small</th>'+
+      '<th class="grp-band scale" colspan="2">Scale up</th></tr>'+
+      '<tr><th class="feat-col"></th>'+PLANS.map(planHeadCell).join('')+'</tr>';
+  }
+  head+='</thead>';
+  head=cols+head;
+  let body='<tbody>';
+  CMP.forEach(([g,rows],gi)=>{
+    body+=`<tr class="grp-row"><td class="grp feat-col" data-gi="${gi}">${g}<span class="chev">&#94;</span></td><td class="grp-val" colspan="4"></td></tr>`;
+    rows.forEach(([name,vals])=>{
+      body+=`<tr class="g${gi}"><td class="feat-col">${name}</td>`+vals.map(cell).join('')+'</tr>';
+    });
+  });
+  body+='</tbody>';
+  return `<table class="cmp">${head}${body}</table>`;
+}
+function roundPanel(tb){
+  tb.querySelectorAll('.round-bl,.round-br').forEach(td=>td.classList.remove('round-bl','round-br'));
+  const rows=[...tb.querySelectorAll('tr')].filter(tr=>!tr.hidden && !tr.classList.contains('grp-row'));
+  const last=rows[rows.length-1];
+  if(last){const vc=last.querySelectorAll('td:not(.feat-col)');
+    if(vc.length){vc[0].classList.add('round-bl');vc[vc.length-1].classList.add('round-br');}}
+}
+function wireCollapse(){
+  document.querySelectorAll('.grp').forEach(g=>{
+    g.addEventListener('click',()=>{
+      const tb=g.closest('tbody'),gi=g.dataset.gi;
+      const collapsed=g.classList.toggle('collapsed');
+      tb.querySelectorAll('tr.g'+gi).forEach(r=>r.hidden=collapsed);
+      g.querySelector('.chev').innerHTML=collapsed?'&#709;':'&#94;';
+      roundPanel(tb);
+    });
+  });
+  document.querySelectorAll('table.cmp tbody').forEach(roundPanel);
+}
+
+// render
+document.getElementById('rowA').innerHTML=PLANS.map(cardHTML).join('');
+document.getElementById('blkEntry').innerHTML=cardHTML(PLANS[0])+cardHTML(PLANS[1]);
+document.getElementById('blkScale').innerHTML=cardHTML(PLANS[2])+cardHTML(PLANS[3]);
+document.getElementById('cmpA').innerHTML=tableHTML(false);
+document.getElementById('cmpB').innerHTML=tableHTML(true);
+wireCollapse();
+
+// billing toggle (both sections share state)
+function setBilling(b){
+  billing=b;
+  document.querySelectorAll('[data-bill]').forEach(btn=>btn.classList.toggle('active',btn.dataset.bill===b));
+  document.querySelectorAll('[data-m]').forEach(el=>{el.textContent=el.dataset[b==='m'?'m':'y'];});
+}
+document.querySelectorAll('[data-bill]').forEach(btn=>btn.addEventListener('click',()=>setBilling(btn.dataset.bill)));
+
+// horizontal scroll arrows (cards)
+const rowA=document.getElementById('rowA');
+const aL=document.querySelector('.a-left'),aR=document.querySelector('.a-right');
+function updA(){aL.disabled=rowA.scrollLeft<8;aR.disabled=rowA.scrollLeft+rowA.clientWidth>=rowA.scrollWidth-8;
+  const t=document.querySelector('.track i');if(t){const r=rowA.scrollLeft/(rowA.scrollWidth-rowA.clientWidth||1);t.style.left=(r*60)+'%';}}
+aL.onclick=()=>rowA.scrollBy({left:-320,behavior:'smooth'});
+aR.onclick=()=>rowA.scrollBy({left:320,behavior:'smooth'});
+rowA.addEventListener('scroll',updA); updA();
+
+// comparison table arrows
+const cmpA=document.getElementById('cmpA');
+const tL=document.querySelector('.ta-left'),tR=document.querySelector('.ta-right');
+function updT(){tL.disabled=cmpA.scrollLeft<8;tR.disabled=cmpA.scrollLeft+cmpA.clientWidth>=cmpA.scrollWidth-8;}
+tL.onclick=()=>cmpA.scrollBy({left:-260,behavior:'smooth'});
+tR.onclick=()=>cmpA.scrollBy({left:260,behavior:'smooth'});
+cmpA.addEventListener('scroll',updT); updT();
+
+// float toggle: switch mockups
+document.querySelectorAll('.float-toggle button').forEach(btn=>{
+  btn.addEventListener('click',()=>{
+    const v=btn.dataset.view;
+    document.querySelectorAll('.float-toggle button').forEach(b=>b.classList.toggle('active',b===btn));
+    document.getElementById('mockA').hidden = v!=='A';
+    document.getElementById('mockB').hidden = v!=='B';
+    window.scrollTo({top:0,behavior:'smooth'});
+    if(v==='A'){updA();updT();}
+  });
+});
+</script>
+</body>
+</html>
