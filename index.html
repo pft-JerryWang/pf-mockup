@@ -192,8 +192,6 @@ table.cmp tbody tr:first-child td.grp-val{border-radius:16px 16px 0 0}
         </div>
       </div>
       <div class="cards-row" id="rowA"></div>
-      <div class="track"><i></i></div>
-      <div class="scroll-hint">Drag or use the arrows to browse all 4 plans</div>
     </div>
 
     <div class="cmp-title">Complete Plan Features List and Comparison</div>
@@ -206,7 +204,6 @@ table.cmp tbody tr:first-child td.grp-val{border-radius:16px 16px 0 0}
     </div>
     <div class="cmp-scrollwrap" id="cmpA"></div>
     <button class="viewfull">VIEW FULL LIST ˅</button>
-    <div class="cmp-note">Feature column stays fixed; plan columns scroll horizontally — matching the cards above.</div>
   </div>
 </section>
 
@@ -324,10 +321,6 @@ function tableHTML(grouped){
   const cols='<colgroup><col style="width:28%"><col style="width:18%"><col style="width:18%"><col style="width:18%"><col style="width:18%"></colgroup>';
   let head='<thead><tr><th class="feat-col"></th>'+PLANS.map(planHeadCell).join('')+'</tr>';
   if(grouped){
-    head='<thead><tr><th class="feat-col"></th>'+
-      '<th class="grp-band entry" colspan="2">Start small</th>'+
-      '<th class="grp-band scale" colspan="2">Scale up</th></tr>'+
-      '<tr><th class="feat-col"></th>'+PLANS.map(planHeadCell).join('')+'</tr>';
   }
   head+='</thead>';
   head=cols+head;
